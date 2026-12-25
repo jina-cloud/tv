@@ -212,7 +212,7 @@ $('save').onclick=function(){
     .then(function(k){return api('/git/refs/heads/'+branch,'PATCH',{sha:k.sha}).then(function(){head=k.sha})})
     .then(function(){files=files.filter(function(f){return !gone.some(function(g){return g.path===f.path})}).concat(made)});
   }).then(function(){
-    fresh.forEach(function(c){pics[c.logo]=c.newLogo;delete c.newLogo});saved=text;busy=false;draw();bar('Saved. The TV picks it up within about 15 minutes.');setTimeout(function(){bar()},6000);
+    fresh.forEach(function(c){pics[c.logo]=c.newLogo;delete c.newLogo});saved=text;busy=false;draw();bar('Saved. The TV picks it up within half a minute.');setTimeout(function(){bar()},6000);
   },function(e){
     fresh.forEach(function(c,i){c.logo=old[i]});busy=false;draw();
     bar(e.status===422?'The list was changed somewhere else. Reload this page, then make your change again.':'Not saved. '+explain(e));$('save').hidden=$('undo').hidden=false;
