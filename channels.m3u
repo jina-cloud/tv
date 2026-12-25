@@ -21,6 +21,8 @@ http://111.88.7.92:8000/play/a05r/index.m3u8
 https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
 #EXTINF:-1 tvg-logo="logos/mnb-sport.png" group-title="Sports",MNB Sport
 https://live.mnb.mn/hls/mnb_sport.stream.m3u8
+#EXTINF:-1 tvg-logo="logos/colors-tamil-my38dnb70.png" group-title="Entertainment",Colors Tamil
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="logos/arirang-tv.png" group-title="Entertainment",Arirang TV
 https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="logos/bloomberg-originals.png" group-title="Entertainment",Bloomberg Originals
@@ -31,8 +33,6 @@ https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-logo="logos/discovery-channel-my382hup0.png" group-title="Entertainment",Discovery Channel
 http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
-#EXTINF:-1 tvg-logo="logos/colors-tamil-my38dnb70.png" group-title="Entertainment",Colors Tamil
-https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorstamilhd11.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
