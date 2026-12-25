@@ -35,6 +35,8 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8
 http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
 #EXTINF:-1 tvg-logo="logos/aathavan-tv-my38h2q20.png" group-title="Entertainment",Aathavan TV
 https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd
+#EXTINF:-1 tvg-logo="logos/animal-planet-my38o8ln0.png" group-title="Entertainment",Animal planet
+http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
