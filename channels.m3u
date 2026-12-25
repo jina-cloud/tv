@@ -33,6 +33,8 @@ https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-logo="logos/discovery-channel-my382hup0.png" group-title="Entertainment",Discovery Channel
 http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
+#EXTINF:-1 tvg-logo="logos/aathavan-tv-my38h2q20.png" group-title="Entertainment",Aathavan TV
+https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
