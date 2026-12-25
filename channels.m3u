@@ -1,0 +1,47 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="logos/sirasa.png" group-title="Local TV",Sirasa
+https://str001.peotv.lk/ndrm/live/sirasa/master.m3u8
+#EXTINF:-1 tvg-logo="logos/hiru-tv.png" group-title="Local TV",Hiru TV
+https://str001.peotv.lk/ndrm/live/hiru/master.m3u8
+#EXTINF:-1 tvg-logo="logos/siyatha.png" group-title="Local TV",Siyatha
+https://str001.peotv.lk/ndrm/live/siyatha/master.m3u8
+#EXTINF:-1 tvg-logo="logos/itn.png" group-title="Local TV",ITN
+https://str001.peotv.lk/ndrm/live/itn/master.m3u8
+#EXTINF:-1 tvg-logo="logos/rupavahini.png" group-title="Local TV",Rupavahini
+https://str001.peotv.lk/ndrm/live/rupavahini/master.m3u8
+#EXTINF:-1 tvg-logo="logos/derana.png" group-title="Local TV",Derana
+https://str001.peotv.lk/ndrm/live/derana/master.m3u8
+#EXTINF:-1 tvg-logo="logos/shakthi.png" group-title="Local TV",Shakthi
+https://str001.peotv.lk/ndrm/live/shakthi/master.m3u8
+#EXTINF:-1 tvg-logo="logos/vasantham.png" group-title="Local TV",Vasantham
+https://str001.peotv.lk/ndrm/live/vasantham/master.m3u8
+#EXTINF:-1 tvg-logo="logos/ftf-sports.png" group-title="Sports",FTF Sports
+https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
+#EXTINF:-1 tvg-logo="logos/mnb-sport.png" group-title="Sports",MNB Sport
+https://live.mnb.mn/hls/mnb_sport.stream.m3u8
+#EXTINF:-1 tvg-logo="logos/arirang-tv.png" group-title="Entertainment",Arirang TV
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="logos/bloomberg-originals.png" group-title="Entertainment",Bloomberg Originals
+https://www.bloomberg.com/media-manifest/streams/originals-global.m3u8
+#EXTINF:-1 tvg-logo="logos/classic-arts-showcase.png" group-title="Entertainment",Classic Arts Showcase
+https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
+#EXTINF:-1 tvg-logo="logos/trt-1.png" group-title="Entertainment",TRT 1
+https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
+https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8
+#EXTINF:-1 tvg-logo="logos/ebs-kids.png" group-title="Kids",EBS Kids
+https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
+#EXTINF:-1 tvg-logo="logos/al-jazeera.png" group-title="News",Al Jazeera
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-logo="logos/dw-english.png" group-title="News",DW English
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
+#EXTINF:-1 tvg-logo="logos/france-24.png" group-title="News",France 24
+https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-logo="logos/abc-news-australia.png" group-title="News",ABC News Australia
+https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
+#EXTINF:-1 tvg-logo="logos/nhk-world.png" group-title="News",NHK World
+https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8
+#EXTINF:-1 tvg-logo="logos/trt-world.png" group-title="News",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-logo="logos/trt-m-zik.png" group-title="Music",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
