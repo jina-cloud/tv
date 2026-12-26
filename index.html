@@ -44,7 +44,7 @@ dialog::backdrop{background:rgba(10,8,7,.6)}
 #bar button{color:var(--ink);background:#e9e2dc;box-shadow:none}#bar button.main{background:var(--sun)}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
-<header><div class="brand">HELLO <em>JINARA</em></div><button id="signout" hidden>Sign out</button></header>
+<header><div class="brand">HELLO <em>JINARA</em></div><button id="guideBtn" hidden>TV guide</button><button id="signout" hidden>Sign out</button></header>
 <section id="setup" class="glass setup" hidden>
   <h1>Connect to your GitHub</h1>
   <p class="soft">This page changes the channel list in your repository. It needs an access key that only works for that one repository.</p>
@@ -62,16 +62,20 @@ dialog::backdrop{background:rgba(10,8,7,.6)}
   <label>Stream link<input type="url" id="fUrl" placeholder="https://…/index.m3u8" spellcheck="false"></label>
   <label>Category<select id="fCat"></select></label>
   <label id="newCatL" hidden>New category name<input type="text" id="fNew" maxlength="30"></label>
+  <label>Guide ID (optional)<input type="text" id="fTid" maxlength="80" spellcheck="false" placeholder="Only if the TV guide does not match the name"></label>
   <label>Logo</label>
   <div class="drop"><div class="box" id="prev"></div><div><span class="pick"><label style="margin:0;cursor:pointer">Choose image<input type="file" id="fLogo" accept="image/*"></label></span>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="fPlate"> White background</label><p class="soft" style="font-size:15px">Helps when the logo is dark.</p></div></div>
   <div class="err" id="dlgErr" role="alert"></div>
   <div class="end"><button class="main" id="ok">Done</button><button id="cancel">Cancel</button><button class="gap" id="del">Delete channel</button></div>
 </dialog>
+<dialog id="gdlg"><h1>TV guide</h1><p class="soft">Link of an XMLTV guide (.xml or .xml.gz). The TV then shows what is on now and next for channels whose names match.</p>
+  <label>Guide link<input type="url" id="gUrl" placeholder="https://…/guide.xml.gz" spellcheck="false"></label>
+  <div class="err" id="gErr" role="alert"></div><div class="end"><button class="main" id="gOk">Done</button><button id="gCancel">Cancel</button></div></dialog>
 <script>
 (function(){'use strict';
 var $=function(i){return document.getElementById(i)},MAIN=['Local TV','Sports','Entertainment','Kids'],ORDER=MAIN.concat('News','Music');
-var repo='',token='',branch='',head='',chans=[],saved='',files=[],busy=false,editing=null,logo=null,srcImg=null;
+var repo='',token='',branch='',head='',chans=[],guide='',saved='',files=[],busy=false,editing=null,logo=null,srcImg=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 /* ---- GitHub ---- */
 function api(path,method,body){
@@ -93,11 +97,11 @@ function open(){
     files=t.tree.filter(function(f){return f.type==='blob'});
     var f=files.filter(function(f){return f.path==='channels.m3u'})[0];
     return f?api('/git/blobs/'+f.sha).then(function(b){return b64text(b.content)}):'#EXTM3U\n';
-  }).then(function(t){chans=parse(t);saved=build();$('setup').hidden=true;$('list').hidden=false;$('signout').hidden=false;draw();loadLogos()});
+  }).then(function(t){chans=parse(t);saved=build();$('setup').hidden=true;$('list').hidden=false;$('signout').hidden=$('guideBtn').hidden=false;draw();loadLogos()});
 }
 /* ---- M3U ---- */
 function parse(t){
-  var out=[],c=null;
+  var out=[],c=null,h=/^\uFEFF?#EXTM3U[^\n]*?(?:url-tvg|x-tvg-url|tvg-url)="([^"]*)"/i.exec(t);guide=h?h[1]:'';
   t.replace(/^\uFEFF/,'').split(/\r?\n/).forEach(function(l){
     l=l.trim();if(!l||/^#EXTM3U/.test(l))return;
     if(/^#EXTINF/.test(l)){
@@ -113,7 +117,7 @@ function parse(t){
 }
 function clean(s){return s.replace(/["\r\n]/g,' ').replace(/\s+/g,' ').trim()}
 function build(){
-  return '#EXTM3U\n'+sorted().map(function(c){
+  return '#EXTM3U'+(guide?' url-tvg="'+guide+'"':'')+'\n'+sorted().map(function(c){
     return '#EXTINF:-1 '+(c.more?c.more+' ':'')+(c.logo?'tvg-logo="'+c.logo+'" ':'')+'group-title="'+c.group+'",'+c.name+'\n'+c.extra.map(function(x){return x+'\n'}).join('')+c.url+'\n'}).join('');
 }
 function cats(){
@@ -155,10 +159,11 @@ function bar(msg){$('bar').hidden=!(msg||dirty());$('barText').textContent=msg||
 /* ---- edit ---- */
 function edit(c,g){
   editing=c;logo=null;srcImg=null;$('dlgT').textContent=c?'Edit channel':'Add channel';$('dlgErr').textContent='';
-  $('fName').value=c?c.name:'';$('fUrl').value=c?c.url:'';$('fNew').value='';$('fLogo').value='';$('fPlate').checked=false;
+  $('fName').value=c?c.name:'';$('fUrl').value=c?c.url:'';$('fNew').value='';$('fTid').value=c?tid(c):'';$('fLogo').value='';$('fPlate').checked=false;
   var s=$('fCat');s.textContent='';cats().concat('New category…').forEach(function(x,i,a){var o=el('option','',x);o.value=i===a.length-1?'+':x;s.appendChild(o)});
   s.value=c?c.group:g;$('newCatL').hidden=true;$('del').hidden=!c;preview(c?pic(c):'');$('dlg').showModal();
 }
+function tid(c){var m=/(?:^| )tvg-id="([^"]*)"/.exec(c.more);return m?m[1]:''}
 function preview(u){var p=$('prev');p.textContent=u?'':'No logo';if(u){var i=new Image();i.alt='';i.src=u;p.appendChild(i)}}
 $('fCat').onchange=function(){$('newCatL').hidden=this.value!=='+';if(this.value==='+')$('fNew').focus()};
 $('fLogo').onchange=function(){
@@ -186,6 +191,9 @@ function render(){ // trim empty edges, shrink to 480 px, optional white plate
   }else{s=Math.min(1,480/Math.max(W,H));out.width=Math.max(1,Math.round(W*s));out.height=Math.max(1,Math.round(H*s));y=out.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(a,l,t,W,H,0,0,out.width,out.height)}
   logo=out.toDataURL('image/png');preview(logo);
 }
+$('guideBtn').onclick=function(){$('gUrl').value=guide;$('gErr').textContent='';$('gdlg').showModal()};
+$('gCancel').onclick=function(){$('gdlg').close()};
+$('gOk').onclick=function(){var u=$('gUrl').value.trim();if(u&&!/^https?:\/\/[^\s\/"]+[^\s"]*$/i.test(u)){$('gErr').textContent='Enter the full link, starting with http:// or https://';return}guide=u;$('gdlg').close();draw()};
 $('cancel').onclick=function(){$('dlg').close()};
 $('del').onclick=function(){chans.splice(chans.indexOf(editing),1);$('dlg').close();draw()};
 $('ok').onclick=function(){
@@ -196,6 +204,7 @@ $('ok').onclick=function(){
   else chans.forEach(function(c){if(c!==editing&&c.url===u)bad=c.name+' already uses that link.'});
   if(bad){$('dlgErr').textContent=bad;return}
   var c=editing||{logo:'',more:'',extra:[]};c.name=n;c.url=u;c.group=g;if(logo)c.newLogo=logo;
+  var id=clean($('fTid').value);if(id!==tid(c))c.more=(c.more.replace(/(^| )tvg-id="[^"]*"/,'')+(id?' tvg-id="'+id+'"':'')).trim();
   if(!editing)chans.push(c);$('dlg').close();draw();
 };
 /* ---- save: one commit with the list and all new logos ---- */
