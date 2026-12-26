@@ -24,6 +24,7 @@ label{display:block;margin-top:16px;font-weight:600}
 input[type=text],input[type=password],input[type=url],select{display:block;width:100%;margin-top:6px;font:400 17px Titi,"Noto Sans Sinhala",sans-serif;color:var(--ink);background:rgba(255,255,255,.94);border:0;border-radius:12px;padding:11px 14px}
 .check{display:flex;gap:10px;align-items:center;font-weight:400}.check input{width:20px;height:20px}
 a{color:var(--sun)}
+#tabs{display:flex;gap:10px;margin-bottom:4px}#tabs .on{background:#fff;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:14px}
 .card{padding:12px;display:flex;flex-direction:column;min-width:0}
 .card .logo{height:104px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:20px;text-align:center;line-height:1.2;overflow:hidden}
@@ -56,16 +57,17 @@ dialog::backdrop{background:rgba(10,8,7,.6)}
   <div class="err" id="setupErr" role="alert"></div>
   <div class="end"><button class="main" id="connect">Connect</button></div>
 </section>
+<div id="tabs" hidden><button id="tabTv">TV channels</button><button id="tabRadio">Radio</button></div>
 <main id="list" hidden></main></div>
 <div id="bar" hidden><div><span id="barText" role="status"></span><button id="undo">Discard</button><button class="main" id="save">Save</button></div></div>
 <dialog id="dlg"><h1 id="dlgT"></h1>
-  <label>Channel name<input type="text" id="fName" maxlength="60"></label>
+  <label id="nameL">Channel name<input type="text" id="fName" maxlength="60"></label>
   <label>Stream link<input type="url" id="fUrl" placeholder="https://…/index.m3u8" spellcheck="false"></label>
   <label>Backup link 1 (optional)<input type="url" id="fB1" placeholder="Used when the main link stops working" spellcheck="false"></label>
   <label>Backup link 2 (optional)<input type="url" id="fB2" spellcheck="false"></label>
   <label>Category<select id="fCat"></select></label>
   <label id="newCatL" hidden>New category name<input type="text" id="fNew" maxlength="30"></label>
-  <label>Guide ID (optional)<input type="text" id="fTid" maxlength="80" spellcheck="false" placeholder="Only if the TV guide does not match the name"></label>
+  <label id="tidL">Guide ID (optional)<input type="text" id="fTid" maxlength="80" spellcheck="false" placeholder="Only if the TV guide does not match the name"></label>
   <label>Logo</label>
   <div class="drop"><div class="box" id="prev"></div><div><span class="pick"><label style="margin:0;cursor:pointer">Choose image<input type="file" id="fLogo" accept="image/*"></label></span>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="fPlate"> White background</label><p class="soft" style="font-size:15px">Helps when the logo is dark.</p></div></div>
@@ -78,6 +80,7 @@ dialog::backdrop{background:rgba(10,8,7,.6)}
 <script>
 (function(){'use strict';
 var $=function(i){return document.getElementById(i)},MAIN=['Local TV','Sports','Entertainment','Kids'],ORDER=MAIN.concat('News','Music');
+var RADIO=['Sinhala','Tamil','English'],view=false; // view: true while the Radio tab is open
 var repo='',token='',branch='',head='',chans=[],guide='',saved='',files=[],busy=false,editing=null,logo=null,srcImg=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 /* ---- GitHub ---- */
@@ -100,7 +103,7 @@ function open(){
     files=t.tree.filter(function(f){return f.type==='blob'});
     var f=files.filter(function(f){return f.path==='channels.m3u'})[0];
     return f?api('/git/blobs/'+f.sha).then(function(b){return b64text(b.content)}):'#EXTM3U\n';
-  }).then(function(t){chans=parse(t);saved=build();$('setup').hidden=true;$('list').hidden=false;$('signout').hidden=$('guideBtn').hidden=false;draw();loadLogos()});
+  }).then(function(t){chans=parse(t);saved=build();$('setup').hidden=true;$('list').hidden=false;$('signout').hidden=$('guideBtn').hidden=$('tabs').hidden=false;draw();loadLogos()});
 }
 /* ---- M3U ---- */
 function parse(t){
@@ -123,10 +126,12 @@ function build(){
   return '#EXTM3U'+(guide?' url-tvg="'+guide+'"':'')+'\n'+sorted().map(function(c){
     return '#EXTINF:-1 '+(c.more?c.more+' ':'')+(c.logo?'tvg-logo="'+c.logo+'" ':'')+'group-title="'+c.group+'",'+c.name+'\n'+c.extra.map(function(x){return x+'\n'}).join('')+c.url+'\n'}).join('');
 }
-function cats(){
-  var g=ORDER.slice();chans.forEach(function(c){if(g.indexOf(c.group)<0)g.push(c.group)});return g;
+function isRadio(c){return /(?:^| )radio="true"/.test(c.more)}
+function cats(r){
+  if(r){var q=RADIO.slice();chans.forEach(function(c){if(isRadio(c)&&q.indexOf(c.group)<0)q.push(c.group)});return q}
+  var g=ORDER.slice();chans.forEach(function(c){if(!isRadio(c)&&g.indexOf(c.group)<0)g.push(c.group)});return g;
 }
-function sorted(){var g=cats();return chans.map(function(c,i){return[g.indexOf(c.group),i,c]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]})}
+function sorted(){var g=cats(),q=cats(true);return chans.map(function(c,i){return[isRadio(c)?1000+q.indexOf(c.group):g.indexOf(c.group),i,c]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]})}
 /* ---- list ---- */
 var pics={};
 function loadLogos(){ // through the API, so new logos show at once and private repositories work too
@@ -140,8 +145,9 @@ function pic(c){return c.newLogo||(/^https?:/i.test(c.logo)?c.logo:pics[c.logo])
 function dirty(){return build()!==saved||chans.some(function(c){return c.newLogo})}
 function draw(){
   var L=$('list');L.textContent='';
-  cats().forEach(function(g){
-    var list=chans.filter(function(c){return c.group===g});if(!list.length&&MAIN.indexOf(g)<0)return;
+  $('tabTv').className=view?'':'on';$('tabRadio').className=view?'on':'';
+  cats(view).forEach(function(g){
+    var list=chans.filter(function(c){return c.group===g&&isRadio(c)===view});if(!list.length&&(view?RADIO:MAIN).indexOf(g)<0)return;
     var h=el('h2','',g);h.appendChild(el('span','',list.length));L.appendChild(h);
     var G=el('div','grid');L.appendChild(G);
     list.forEach(function(c,i){
@@ -153,7 +159,7 @@ function draw(){
         var x=el('button','',b[0]);x.setAttribute('aria-label',b[1]);x.disabled=b[2];x.onclick=b[3];r.appendChild(x)});
       d.appendChild(r);G.appendChild(d);
     });
-    var n=el('button','new');n.appendChild(el('b','','+'));n.appendChild(document.createTextNode('Add channel'));n.onclick=function(){edit(null,g)};G.appendChild(n);
+    var n=el('button','new');n.appendChild(el('b','','+'));n.appendChild(document.createTextNode(view?'Add station':'Add channel'));n.onclick=function(){edit(null,g)};G.appendChild(n);
   });
   bar();
 }
@@ -161,9 +167,9 @@ function swap(a,b){var i=chans.indexOf(a),j=chans.indexOf(b);chans[i]=b;chans[j]
 function bar(msg){$('bar').hidden=!(msg||dirty());$('barText').textContent=msg||'You have unsaved changes';$('save').hidden=$('undo').hidden=!dirty()||busy}
 /* ---- edit ---- */
 function edit(c,g){
-  editing=c;logo=null;srcImg=null;$('dlgT').textContent=c?'Edit channel':'Add channel';$('dlgErr').textContent='';
+  editing=c;logo=null;srcImg=null;$('dlgT').textContent=(c?'Edit ':'Add ')+(view?'station':'channel');$('nameL').firstChild.data=view?'Station name':'Channel name';$('tidL').hidden=view;$('del').textContent=view?'Delete station':'Delete channel';$('dlgErr').textContent='';
   $('fName').value=c?c.name:'';$('fUrl').value=c?c.url:'';$('fNew').value='';$('fTid').value=c?tid(c):'';var bk=c?backups(c):[];$('fB1').value=bk[0]||'';$('fB2').value=bk[1]||'';$('fLogo').value='';$('fPlate').checked=false;
-  var s=$('fCat');s.textContent='';cats().concat('New category…').forEach(function(x,i,a){var o=el('option','',x);o.value=i===a.length-1?'+':x;s.appendChild(o)});
+  var s=$('fCat');s.textContent='';cats(view).concat('New category…').forEach(function(x,i,a){var o=el('option','',x);o.value=i===a.length-1?'+':x;s.appendChild(o)});
   s.value=c?c.group:g;$('newCatL').hidden=true;$('del').hidden=!c;preview(c?pic(c):'');$('dlg').showModal();
 }
 function backups(c){return c.extra.filter(function(x){return /^#BACKUP:/i.test(x)}).map(function(x){return x.slice(8).trim()})}
@@ -195,6 +201,7 @@ function render(){ // trim empty edges, shrink to 480 px, optional white plate
   }else{s=Math.min(1,480/Math.max(W,H));out.width=Math.max(1,Math.round(W*s));out.height=Math.max(1,Math.round(H*s));y=out.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(a,l,t,W,H,0,0,out.width,out.height)}
   logo=out.toDataURL('image/png');preview(logo);
 }
+$('tabTv').onclick=function(){view=false;draw()};$('tabRadio').onclick=function(){view=true;draw()};
 $('guideBtn').onclick=function(){$('gUrl').value=guide;$('gErr').textContent='';$('gdlg').showModal()};
 $('gCancel').onclick=function(){$('gdlg').close()};
 $('gOk').onclick=function(){var u=$('gUrl').value.trim();if(u&&!/^https?:\/\/[^\s\/"]+[^\s"]*$/i.test(u)){$('gErr').textContent='Enter the full link, starting with http:// or https://';return}guide=u;$('gdlg').close();draw()};
@@ -202,14 +209,14 @@ $('cancel').onclick=function(){$('dlg').close()};
 $('del').onclick=function(){chans.splice(chans.indexOf(editing),1);$('dlg').close();draw()};
 $('ok').onclick=function(){
   var n=clean($('fName').value),u=$('fUrl').value.trim(),g=$('fCat').value==='+'?clean($('fNew').value):$('fCat').value,bad='';
-  if(!n)bad='Enter the channel name.';
+  if(!n)bad=view?'Enter the station name.':'Enter the channel name.';
   else if(!/^(https?|rtsp):\/\/[^\s\/]+\S*$/i.test(u))bad='Enter the full stream link, starting with http:// or https://';
   else if(!g)bad='Enter a name for the new category.';
   else chans.forEach(function(c){if(c!==editing&&c.url===u)bad=c.name+' already uses that link.'});
   var alts=[$('fB1').value.trim(),$('fB2').value.trim()].filter(Boolean);
   if(!bad)alts.forEach(function(x,i){if(!/^(https?|rtsp):\/\/[^\s\/]+\S*$/i.test(x))bad='Backup link '+(i+1)+' is not a full link. It should start with http:// or https://';else if(x===u||alts.indexOf(x)!==i)bad='Each backup link must be different from the others.'});
   if(bad){$('dlgErr').textContent=bad;return}
-  var c=editing||{logo:'',more:'',extra:[]};c.name=n;c.url=u;c.group=g;if(logo)c.newLogo=logo;
+  var c=editing||{logo:'',more:view?'radio="true"':'',extra:[]};c.name=n;c.url=u;c.group=g;if(logo)c.newLogo=logo;
   c.extra=c.extra.filter(function(x){return !/^#BACKUP:/i.test(x)}).concat(alts.concat(editing?backups(editing).slice(2):[]).map(function(x){return '#BACKUP:'+x}));
   var id=clean($('fTid').value);if(id!==tid(c))c.more=(c.more.replace(/(^| )tvg-id="[^"]*"/,'')+(id?' tvg-id="'+id+'"':'')).trim();
   if(!editing)chans.push(c);$('dlg').close();draw();
