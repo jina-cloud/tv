@@ -19,6 +19,8 @@ https://str001.peotv.lk/ndrm/live/vasantham/master.m3u8
 https://hls-ahasatv-livepush.akamaized.net/live_cdn/nsiPyyYPqaaCfd/em9merefcUDJDrUy/tracks-v1a1/rewind-3600.m3u8
 #EXTINF:-1 tvg-logo="logos/jaya-tv-my3qzghn0.png" group-title="Local TV",Jaya tv
 https://live.jayatv.lk/hls/0/stream.m3u8
+#EXTINF:-1 tvg-logo="logos/tnl-my3r1nq50.png" group-title="Local TV",TNL
+https://str001.peotv.lk/ndrm/live/tv-supreme/stream_2/segment_2026-12-26_07-00-08.ts
 #EXTINF:-1 tvg-logo="logos/star-sport-my3846wt0.png" group-title="Sports",Star Sport
 http://111.88.7.92:8000/play/a05r/index.m3u8
 #EXTINF:-1 tvg-logo="logos/ftf-sports.png" group-title="Sports",FTF Sports
