@@ -99,3 +99,5 @@ https://srv01.onlineradio.voaplus.com/rhythmfm
 https://dc02.onlineradio.voaplus.com/siyathafm
 #EXTINF:-1 radio="true" tvg-logo="logos/rangiri-sri-lanka-radio-my4etoj95.png" group-title="Sinhala",Rangiri Sri Lanka Radio
 https://rangiri.radioca.st/stream/1/
+#EXTINF:-1 radio="true" tvg-logo="logos/lakhanda-fm-my4euuoq0.png" group-title="Sinhala",Lakhanda FM
+https://cp12.serverse.com/proxy/itnfm?mp=/stream
