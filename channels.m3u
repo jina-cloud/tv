@@ -83,3 +83,5 @@ https://tv-trtworld.medya.trt.com.tr/master.m3u8
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-logo="logos/yrf-music-my3scoem0.png" group-title="Music",YRF Music
 https://vidaa.kableone.com/hls/live/2111218/YrfMusic/1.m3u8
+#EXTINF:-1 radio="true" tvg-logo="logos/sirasa-fm-my4edwmn0.png" group-title="Sinhala",Sirasa FM
+http://live.trusl.com:1170/;
