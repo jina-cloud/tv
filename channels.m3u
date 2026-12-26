@@ -1,4 +1,4 @@
-#EXTM3U
+#EXTM3U url-tvg="https://www.open-epg.com/files/india.xml.gz"
 #EXTINF:-1 tvg-logo="logos/rupavahini.png" group-title="Local TV",Rupavahini
 https://str001.peotv.lk/ndrm/live/rupavahini/master.m3u8
 #EXTINF:-1 tvg-logo="logos/itn.png" group-title="Local TV",ITN
