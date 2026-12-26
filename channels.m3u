@@ -15,6 +15,8 @@ https://str001.peotv.lk/ndrm/live/derana/master.m3u8
 https://str001.peotv.lk/ndrm/live/shakthi/master.m3u8
 #EXTINF:-1 tvg-logo="logos/vasantham.png" group-title="Local TV",Vasantham
 https://str001.peotv.lk/ndrm/live/vasantham/master.m3u8
+#EXTINF:-1 tvg-logo="logos/ahasa-tv-my3qsn1w0.png" group-title="Local TV",Ahasa Tv
+https://hls-ahasatv-livepush.akamaized.net/live_cdn/nsiPyyYPqaaCfd/em9merefcUDJDrUy/tracks-v1a1/rewind-3600.m3u8
 #EXTINF:-1 tvg-logo="logos/star-sport-my3846wt0.png" group-title="Sports",Star Sport
 http://111.88.7.92:8000/play/a05r/index.m3u8
 #EXTINF:-1 tvg-logo="logos/ftf-sports.png" group-title="Sports",FTF Sports
