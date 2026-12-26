@@ -49,6 +49,8 @@ http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
 http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/imai-tv-my3qzghn1.png" group-title="Entertainment",Imai Tv
 https://ott.jalworldmedia.workers.dev/?url=https%3A%2F%2F183.giatvcdn.com%2Fssh101%2Fssh101%2Fimaitv%2Fchunks.m3u8
+#EXTINF:-1 tvg-logo="logos/sirippoli-tv-my3r5ypk0.png" group-title="Entertainment",Sirippoli TV
+https://segment.yuppcdn.net/240122/siripoli/240122/siripoli_1800/chunks.m3u8
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
