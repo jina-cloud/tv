@@ -29,6 +29,7 @@ a{color:var(--sun)}
 .card .logo{height:104px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:20px;text-align:center;line-height:1.2;overflow:hidden}
 .card img{max-width:100%;max-height:100%;object-fit:contain}
 .card .name{margin:10px 0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk{text-align:center;font-size:14px;color:var(--soft);margin:-6px 0 8px}
 .card .row{display:flex;gap:6px}.card .row button{padding:6px 0;flex:1;font-size:15px}.card .row button:not(:nth-child(2)){font-size:24px;line-height:18px;padding:3px 0 7px}
 .new{align-items:center;justify-content:center;min-height:196px;cursor:pointer;font-weight:600;border-radius:20px;white-space:normal}
 .new b{font-size:40px;font-weight:400;line-height:1;display:block;margin-bottom:8px}
@@ -60,6 +61,8 @@ dialog::backdrop{background:rgba(10,8,7,.6)}
 <dialog id="dlg"><h1 id="dlgT"></h1>
   <label>Channel name<input type="text" id="fName" maxlength="60"></label>
   <label>Stream link<input type="url" id="fUrl" placeholder="https://…/index.m3u8" spellcheck="false"></label>
+  <label>Backup link 1 (optional)<input type="url" id="fB1" placeholder="Used when the main link stops working" spellcheck="false"></label>
+  <label>Backup link 2 (optional)<input type="url" id="fB2" spellcheck="false"></label>
   <label>Category<select id="fCat"></select></label>
   <label id="newCatL" hidden>New category name<input type="text" id="fNew" maxlength="30"></label>
   <label>Guide ID (optional)<input type="text" id="fTid" maxlength="80" spellcheck="false" placeholder="Only if the TV guide does not match the name"></label>
@@ -144,7 +147,7 @@ function draw(){
     list.forEach(function(c,i){
       var d=el('div','card'),p=el('div','logo');
       if(pic(c)){var im=new Image();im.alt='';im.src=pic(c);p.appendChild(im)}else p.textContent=c.name;
-      d.appendChild(p);d.appendChild(el('div','name',c.name));
+      d.appendChild(p);d.appendChild(el('div','name',c.name));var bn=backups(c).length;if(bn)d.appendChild(el('div','bk',bn+(bn===1?' backup link':' backup links')));
       var r=el('div','row');
       [['‹','Move '+c.name+' earlier',i===0,function(){swap(c,list[i-1])}],['Edit','Edit '+c.name,false,function(){edit(c)}],['›','Move '+c.name+' later',i===list.length-1,function(){swap(c,list[i+1])}]].forEach(function(b){
         var x=el('button','',b[0]);x.setAttribute('aria-label',b[1]);x.disabled=b[2];x.onclick=b[3];r.appendChild(x)});
@@ -159,10 +162,11 @@ function bar(msg){$('bar').hidden=!(msg||dirty());$('barText').textContent=msg||
 /* ---- edit ---- */
 function edit(c,g){
   editing=c;logo=null;srcImg=null;$('dlgT').textContent=c?'Edit channel':'Add channel';$('dlgErr').textContent='';
-  $('fName').value=c?c.name:'';$('fUrl').value=c?c.url:'';$('fNew').value='';$('fTid').value=c?tid(c):'';$('fLogo').value='';$('fPlate').checked=false;
+  $('fName').value=c?c.name:'';$('fUrl').value=c?c.url:'';$('fNew').value='';$('fTid').value=c?tid(c):'';var bk=c?backups(c):[];$('fB1').value=bk[0]||'';$('fB2').value=bk[1]||'';$('fLogo').value='';$('fPlate').checked=false;
   var s=$('fCat');s.textContent='';cats().concat('New category…').forEach(function(x,i,a){var o=el('option','',x);o.value=i===a.length-1?'+':x;s.appendChild(o)});
   s.value=c?c.group:g;$('newCatL').hidden=true;$('del').hidden=!c;preview(c?pic(c):'');$('dlg').showModal();
 }
+function backups(c){return c.extra.filter(function(x){return /^#BACKUP:/i.test(x)}).map(function(x){return x.slice(8).trim()})}
 function tid(c){var m=/(?:^| )tvg-id="([^"]*)"/.exec(c.more);return m?m[1]:''}
 function preview(u){var p=$('prev');p.textContent=u?'':'No logo';if(u){var i=new Image();i.alt='';i.src=u;p.appendChild(i)}}
 $('fCat').onchange=function(){$('newCatL').hidden=this.value!=='+';if(this.value==='+')$('fNew').focus()};
@@ -202,8 +206,11 @@ $('ok').onclick=function(){
   else if(!/^(https?|rtsp):\/\/[^\s\/]+\S*$/i.test(u))bad='Enter the full stream link, starting with http:// or https://';
   else if(!g)bad='Enter a name for the new category.';
   else chans.forEach(function(c){if(c!==editing&&c.url===u)bad=c.name+' already uses that link.'});
+  var alts=[$('fB1').value.trim(),$('fB2').value.trim()].filter(Boolean);
+  if(!bad)alts.forEach(function(x,i){if(!/^(https?|rtsp):\/\/[^\s\/]+\S*$/i.test(x))bad='Backup link '+(i+1)+' is not a full link. It should start with http:// or https://';else if(x===u||alts.indexOf(x)!==i)bad='Each backup link must be different from the others.'});
   if(bad){$('dlgErr').textContent=bad;return}
   var c=editing||{logo:'',more:'',extra:[]};c.name=n;c.url=u;c.group=g;if(logo)c.newLogo=logo;
+  c.extra=c.extra.filter(function(x){return !/^#BACKUP:/i.test(x)}).concat(alts.concat(editing?backups(editing).slice(2):[]).map(function(x){return '#BACKUP:'+x}));
   var id=clean($('fTid').value);if(id!==tid(c))c.more=(c.more.replace(/(^| )tvg-id="[^"]*"/,'')+(id?' tvg-id="'+id+'"':'')).trim();
   if(!editing)chans.push(c);$('dlg').close();draw();
 };
