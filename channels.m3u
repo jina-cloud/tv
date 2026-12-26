@@ -17,6 +17,8 @@ https://str001.peotv.lk/ndrm/live/shakthi/master.m3u8
 https://str001.peotv.lk/ndrm/live/vasantham/master.m3u8
 #EXTINF:-1 tvg-logo="logos/ahasa-tv-my3qsn1w0.png" group-title="Local TV",Ahasa Tv
 https://hls-ahasatv-livepush.akamaized.net/live_cdn/nsiPyyYPqaaCfd/em9merefcUDJDrUy/tracks-v1a1/rewind-3600.m3u8
+#EXTINF:-1 tvg-logo="logos/jaya-tv-my3qzghn0.png" group-title="Local TV",Jaya tv
+https://live.jayatv.lk/hls/0/stream.m3u8
 #EXTINF:-1 tvg-logo="logos/star-sport-my3846wt0.png" group-title="Sports",Star Sport
 http://111.88.7.92:8000/play/a05r/index.m3u8
 #EXTINF:-1 tvg-logo="logos/ftf-sports.png" group-title="Sports",FTF Sports
@@ -43,6 +45,8 @@ http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
 http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
 #EXTINF:-1 tvg-logo="logos/wwe-network-my390ufp0.png" group-title="Entertainment",WWE Network
 http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8
+#EXTINF:-1 tvg-logo="logos/imai-tv-my3qzghn1.png" group-title="Entertainment",Imai Tv
+https://ott.jalworldmedia.workers.dev/?url=https%3A%2F%2F183.giatvcdn.com%2Fssh101%2Fssh101%2Fimaitv%2Fchunks.m3u8
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
