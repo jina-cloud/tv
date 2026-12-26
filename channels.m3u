@@ -51,6 +51,14 @@ http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8
 https://ott.jalworldmedia.workers.dev/?url=https%3A%2F%2F183.giatvcdn.com%2Fssh101%2Fssh101%2Fimaitv%2Fchunks.m3u8
 #EXTINF:-1 tvg-logo="logos/sirippoli-tv-my3r5ypk0.png" group-title="Entertainment",Sirippoli TV
 https://segment.yuppcdn.net/240122/siripoli/240122/siripoli_1800/chunks.m3u8
+#EXTINF:-1 tvg-logo="logos/colors-my3sa7na0.png" group-title="Entertainment",Colors
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsaudev.smil/chunklist_b1928000.m3u8
+#EXTINF:-1 tvg-logo="logos/sony-aath-my3sa7na1.png" group-title="Entertainment",Sony Aath
+https://drk6xq0vhn.gpcdn.net/hls/sony_c1kn7tv9qm3lx5w_720/index.m3u8
+#EXTINF:-1 tvg-logo="logos/star-vijay-my3sa7na2.png" group-title="Entertainment",Star Vijay
+https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starvijayuk.smil/chunklist_b2628000.m3u8
+#EXTINF:-1 tvg-logo="logos/kalaignar-tv-my3sa7na3.png" group-title="Entertainment",Kalaignar TV
+https://segment.yuppcdn.net/240122/kalaignartv/240122/kalaignartv_1800/chunks.m3u8
 #EXTINF:-1 tvg-logo="logos/cartoon-network-my37b1wm0.png" group-title="Kids",Cartoon Network
 http://edge02.cdn.omxx.net/live/en/us/unit/cartoon_network/index.m3u8
 #EXTINF:-1 tvg-logo="logos/pbs-kids.png" group-title="Kids",PBS Kids
