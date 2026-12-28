@@ -1,1 +1,1 @@
-{"code": 25, "name": "1.24", "notes": "New Radio tab. Add stations on your web page.", "size": 2948283, "sha256": "d78e2cb09a4be5b28d09c973ace917a7d81e65d1f10b2e65a856525bc81afabe"}
+{"code": 26, "name": "1.25", "notes": "Derana fixed: channels whose sound and picture clocks do not match now play.", "size": 2952440, "sha256": "671bb00917b2523b4c3427f6ccd38c146172086c4abaa52e6bff1298bcbedd68"}
