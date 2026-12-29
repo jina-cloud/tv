@@ -44,6 +44,7 @@ https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
 #EXTINF:-1 tvg-logo="logos/trt-1.png" group-title="Entertainment",TRT 1
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-logo="logos/discovery-channel-my382hup0.png" group-title="Entertainment",Discovery Channel
+#BACKUP:http://181.224.200.5:2277/play/a0bj/index.m3u8
 http://23.237.104.27:8080/USA_DISCOVERY/index.m3u8
 #EXTINF:-1 tvg-logo="logos/aathavan-tv-my38h2q20.png" group-title="Entertainment",Aathavan TV
 https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd
