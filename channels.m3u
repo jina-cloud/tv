@@ -18,6 +18,7 @@ https://str001.peotv.lk/ndrm/live/derana/master.m3u8
 #EXTINF:-1 tvg-logo="logos/vasantham.png" group-title="Local TV",Vasantham
 https://str001.peotv.lk/ndrm/live/vasantham/master.m3u8
 #EXTINF:-1 tvg-logo="logos/jaya-tv-my3qzghn0.png" group-title="Local TV",Jaya tv
+#BACKUP:https://live.jayatv.lk/hls/stream.m3u8
 https://live.jayatv.lk/hls/0/stream.m3u8
 #EXTINF:-1 tvg-logo="logos/tnl-my3r1nq50.png" group-title="Local TV",TNL
 https://str001.peotv.lk/ndrm/live/tv-supreme/stream_2/segment_2026-12-26_07-00-08.ts
