@@ -53,6 +53,7 @@ https://yuppmumfta1.vgcdn.net/211125/athvantv/manifest.mpd
 #BACKUP:http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
 http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8
 #EXTINF:-1 tvg-logo="logos/national-geographic-wild-my38rj3u0.png" group-title="Entertainment",National Geographic Wild
+#BACKUP:http://23.237.104.106:8080/USA_NAT_GEO/index.m3u8
 http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
 #EXTINF:-1 tvg-logo="logos/wwe-network-my390ufp0.png" group-title="Entertainment",WWE Network
 http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8
