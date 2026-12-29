@@ -9,6 +9,7 @@ https://str001.peotv.lk/ndrm/live/sirasa/master.m3u8
 #EXTINF:-1 tvg-logo="logos/shakthi.png" group-title="Local TV",Shakthi
 https://str001.peotv.lk/ndrm/live/shakthi/master.m3u8
 #EXTINF:-1 tvg-logo="logos/hiru-tv.png" group-title="Local TV",Hiru TV
+#BACKUP:https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8
 https://str001.peotv.lk/ndrm/live/hiru/master.m3u8
 #EXTINF:-1 tvg-logo="logos/siyatha.png" group-title="Local TV",Siyatha
 https://str001.peotv.lk/ndrm/live/siyatha/master.m3u8
