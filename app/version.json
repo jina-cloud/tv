@@ -1,1 +1,1 @@
-{"code": 26, "name": "1.25", "notes": "Derana fixed: channels whose sound and picture clocks do not match now play.", "size": 2952440, "sha256": "671bb00917b2523b4c3427f6ccd38c146172086c4abaa52e6bff1298bcbedd68"}
+{"code": 27, "name": "1.26", "notes": "Removed the Derana sound change from 1.25.", "size": 2948283, "sha256": "a0f12fa446383039043b88aa486d4fbe4888c83742d65572306f5efb35d2f93b"}
